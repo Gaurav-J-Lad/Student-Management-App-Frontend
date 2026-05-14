@@ -6,7 +6,7 @@ import { inject, Injectable } from '@angular/core';
 })
 export class AdminService {
   // ================= BASE API URL =================
-  baseUrl = 'https://gaurav-lad-student-management-app-backend.onrender.com/api/admin';
+  private baseUrl = 'https://gaurav-lad-student-management-app-backend.onrender.com/api/admin';
 
   // ================= HTTP CLIENT =================
   private http = inject(HttpClient);

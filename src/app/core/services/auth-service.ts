@@ -8,7 +8,7 @@ export class AuthService {
   // ================= BASE API URL =================
   // Backend authentication endpoint (Spring Boot)
 
-  baseUrl = 'https://gaurav-lad-student-management-app-backend.onrender.com/api/auth';
+  private baseUrl = 'https://gaurav-lad-student-management-app-backend.onrender.com/api/auth';
 
   // ================= DEPENDENCY INJECTION =================
 
