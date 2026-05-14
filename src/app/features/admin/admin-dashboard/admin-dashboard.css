@@ -1,0 +1,453 @@
+/* ================= ADMIN DASHBOARD PAGE ================= */
+
+.admin-dashboard-page {
+  padding: 30px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.admin-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* HEADER TITLE */
+
+.admin-dashboard-header h2 {
+  color: #ea580c;
+  font-size: 34px;
+  font-weight: bold;
+  text-shadow: 0 3px 10px rgba(234, 88, 12, 0.2);
+}
+
+/* ================= LOGOUT BUTTON ================= */
+
+.admin-dashboard-logout-btn {
+  border: none;
+  background: #ea580c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* LOGOUT BUTTON HOVER */
+
+.admin-dashboard-logout-btn:hover {
+  background: #c2410c;
+}
+
+/* ================= TABLE CARD ================= */
+
+.admin-dashboard-table-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(234, 88, 12, 0.15);
+  border: 2px solid #fed7aa;
+  overflow-x: auto;
+  animation: adminDashboardFade 0.4s ease;
+}
+
+/* TABLE CARD TITLE */
+
+.admin-dashboard-table-card h3 {
+  color: #ea580c;
+  margin-bottom: 20px;
+}
+
+/* ================= TABLE ================= */
+
+.admin-dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* TABLE HEADER */
+
+.admin-dashboard-table th {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: white;
+  padding: 16px;
+  font-size: 15px;
+}
+
+/* STICKY TABLE HEADER */
+
+.admin-dashboard-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* TABLE BORDER RADIUS */
+
+.admin-dashboard-table thead tr th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.admin-dashboard-table thead tr th:last-child {
+  border-top-right-radius: 12px;
+}
+
+/* TABLE DATA */
+
+.admin-dashboard-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* TABLE STRIPES */
+
+.admin-dashboard-table tbody tr:nth-child(even) td {
+  background: #fff1e6;
+}
+
+/* TABLE ROW EFFECT */
+
+.admin-dashboard-table tbody tr {
+  transition: 0.3s;
+}
+
+/* TABLE ROW HOVER */
+
+.admin-dashboard-table tr:hover td {
+  background: #ffedd5;
+}
+
+.admin-dashboard-table tbody tr:hover {
+  transform: scale(1.002);
+}
+
+/* ================= STATUS BADGES ================= */
+
+.admin-dashboard-badge {
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* SUCCESS BADGE */
+
+.admin-dashboard-success {
+  background: #16a34a;
+  color: white;
+}
+
+/* WARNING BADGE */
+
+.admin-dashboard-warning {
+  background: #facc15;
+  color: black;
+}
+
+/* ================= COMMON BUTTON ================= */
+
+.admin-dashboard-btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 3px;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+
+.admin-dashboard-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* BUTTON ACTIVE */
+
+.admin-dashboard-btn:active {
+  transform: scale(0.96);
+}
+
+/* BUTTON SHADOW */
+
+.admin-dashboard-create-btn,
+.admin-dashboard-edit-btn,
+.admin-dashboard-delete-btn,
+.admin-dashboard-view-btn,
+.admin-dashboard-save-btn,
+.admin-dashboard-cancel-btn {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= CREATE BUTTON ================= */
+
+.admin-dashboard-create-btn {
+  background: #2563eb;
+}
+
+.admin-dashboard-create-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ================= EDIT BUTTON ================= */
+
+.admin-dashboard-edit-btn {
+  background: #f97316;
+}
+
+.admin-dashboard-edit-btn:hover {
+  background: #ea580c;
+}
+
+/* ================= DELETE BUTTON ================= */
+
+.admin-dashboard-delete-btn {
+  background: #dc2626;
+}
+
+.admin-dashboard-delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* ================= VIEW BUTTON ================= */
+
+.admin-dashboard-view-btn {
+  background: #475569;
+}
+
+.admin-dashboard-view-btn:hover {
+  background: #334155;
+}
+
+/* ================= SAVE BUTTON ================= */
+
+.admin-dashboard-save-btn {
+  background: #ea580c;
+}
+
+.admin-dashboard-save-btn:hover {
+  background: #c2410c;
+}
+
+/* ================= CANCEL BUTTON ================= */
+
+.admin-dashboard-cancel-btn {
+  background: #64748b;
+}
+
+.admin-dashboard-cancel-btn:hover {
+  background: #475569;
+}
+
+/* ================= MODAL OVERLAY ================= */
+
+.admin-dashboard-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
+
+/* ================= MODAL BOX ================= */
+
+.admin-dashboard-modal-box {
+  width: 450px;
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  border: 2px solid #fdba74;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: adminDashboardFade 0.4s ease;
+}
+
+/* MODAL TITLE */
+
+.admin-dashboard-modal-box h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #ea580c;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* ================= FORM GROUP ================= */
+
+.admin-dashboard-form-group {
+  margin-bottom: 18px;
+}
+
+/* FORM LABEL */
+
+.admin-dashboard-form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: #9a3412;
+  font-weight: bold;
+}
+
+/* INPUTS + SELECT */
+
+.admin-dashboard-form-group input,
+.admin-dashboard-form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #fdba74;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: #fff7ed;
+  transition: all 0.3s ease;
+}
+
+/* INPUT PLACEHOLDER */
+
+.admin-dashboard-form-group input::placeholder {
+  color: #9a3412;
+  opacity: 0.7;
+}
+
+/* INPUT FOCUS */
+
+.admin-dashboard-form-group input:focus,
+.admin-dashboard-form-group select:focus {
+  border-color: #ea580c;
+  background: white;
+}
+
+/* INPUT HOVER */
+
+.admin-dashboard-form-group input:hover,
+.admin-dashboard-form-group select:hover {
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+}
+
+/* SELECT CURSOR */
+
+.admin-dashboard-form-group select {
+  cursor: pointer;
+}
+
+/* ================= ERROR TEXT ================= */
+
+.admin-dashboard-error {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+/* ================= MODAL ACTIONS ================= */
+
+.admin-dashboard-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* ACTION BUTTONS FULL WIDTH */
+
+.admin-dashboard-modal-actions .admin-dashboard-btn {
+  flex: 1;
+  padding: 12px;
+}
+
+/* ================= DISABLED BUTTON ================= */
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================= CUSTOM SCROLLBAR ================= */
+
+.admin-dashboard-table-card::-webkit-scrollbar {
+  height: 10px;
+}
+
+/* SCROLLBAR TRACK */
+
+.admin-dashboard-table-card::-webkit-scrollbar-track {
+  background: #ffedd5;
+  border-radius: 20px;
+}
+
+/* SCROLLBAR THUMB */
+
+.admin-dashboard-table-card::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 20px;
+}
+
+/* SCROLLBAR THUMB HOVER */
+
+.admin-dashboard-table-card::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+  .admin-dashboard-table {
+    min-width: 1200px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .admin-dashboard-page {
+    padding: 15px;
+  }
+
+  .admin-dashboard-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .admin-dashboard-header h2 {
+    font-size: 28px;
+  }
+
+  .admin-dashboard-modal-box {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .admin-dashboard-modal-actions {
+    flex-direction: column;
+  }
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes adminDashboardFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

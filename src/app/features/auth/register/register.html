@@ -1,0 +1,79 @@
+<div class="register-page d-flex flex-column justify-content-center align-items-center vh-100">
+  <!-- HEADER -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold register-title">🎓 Student Management System</h2>
+
+    <p class="register-subtitle fs-5">
+      📚 Manage students, courses, attendance and records efficiently
+    </p>
+  </div>
+
+  <!-- REGISTER CARD -->
+  <div class="card register-card p-4">
+    <h4 class="text-center mb-3 register-card-title">📝 Create Account</h4>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <!-- USERNAME -->
+      <div class="mb-3">
+        <label class="form-label register-label"> 👤 Username </label>
+
+        <input
+          type="text"
+          class="form-control register-input"
+          formControlName="username"
+          placeholder="Enter username"
+        />
+
+        <!-- VALIDATION -->
+        @if (registerForm.controls.username.touched && registerForm.controls.username.invalid) {
+          <small class="register-error-text">
+            @if (registerForm.controls.username.errors?.['required']) {
+              ⚠️ Username is required
+            }
+
+            @if (registerForm.controls.username.errors?.['minlength']) {
+              ⚠️ Minimum 3 characters required
+            }
+          </small>
+        }
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="mb-3">
+        <label class="form-label register-label"> 🔑 Password </label>
+
+        <input
+          type="password"
+          class="form-control register-input"
+          formControlName="password"
+          placeholder="Enter password"
+        />
+
+        <!-- VALIDATION -->
+        @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+          <small class="register-error-text">
+            @if (registerForm.controls.password.errors?.['required']) {
+              ⚠️ Password is required
+            }
+
+            @if (registerForm.controls.password.errors?.['minlength']) {
+              ⚠️ Minimum 4 characters required
+            }
+          </small>
+        }
+      </div>
+
+      <!-- BUTTON -->
+      <button class="btn register-btn w-100 py-2" type="submit" [disabled]="registerForm.invalid">
+        🚀 Register
+      </button>
+    </form>
+
+    <!-- LOGIN LINK -->
+    <div class="text-center mt-3">
+      <span class="text-muted"> 🔐 Already have an account? </span>
+
+      <a routerLink="/login" class="ms-1 register-link"> Login </a>
+    </div>
+  </div>
+</div>

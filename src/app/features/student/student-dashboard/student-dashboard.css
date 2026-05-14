@@ -1,0 +1,246 @@
+/* ================= PAGE ================= */
+
+.student-dashboard-page {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  padding-top: 60px;
+  padding-bottom: 80px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ================= HEADER ================= */
+
+.student-dashboard-header {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* ================= HEADER TEXT ================= */
+
+.student-dashboard-header h2 {
+  color: white;
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.student-dashboard-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ================= LOGOUT BUTTON ================= */
+
+.student-dashboard-logout-btn {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  border: none;
+  background: white;
+  color: #ea580c;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.student-dashboard-logout-btn:hover {
+  background: #fff7ed;
+  transform: translateY(-2px);
+}
+
+/* ================= CARD ================= */
+
+.student-dashboard-card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+  border: 2px solid #fed7aa;
+  animation: studentDashboardFade 0.4s ease;
+}
+
+/* ================= TOP SECTION ================= */
+
+.student-dashboard-top {
+  margin-bottom: 20px;
+}
+
+/* ================= AVATAR ================= */
+
+.student-dashboard-avatar {
+  width: 95px;
+  height: 95px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+}
+
+/* ================= USERNAME ================= */
+
+.student-dashboard-top h3 {
+  color: #7c2d12;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* ================= ROLE BADGE ================= */
+
+.student-dashboard-role {
+  display: inline-block;
+  margin-top: 10px;
+  background: #ffedd5;
+  color: #ea580c;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ================= DETAILS ================= */
+
+.student-dashboard-details {
+  margin-top: 25px;
+}
+
+/* ================= DETAIL ITEM ================= */
+
+.student-dashboard-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff7ed;
+  padding: 16px 18px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #fed7aa;
+  transition: 0.3s ease;
+}
+
+.student-dashboard-item:hover {
+  transform: translateY(-2px);
+  background: #ffedd5;
+}
+
+/* ================= LABEL ================= */
+
+.student-dashboard-label {
+  color: #9a3412;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* ================= VALUE ================= */
+
+.student-dashboard-value {
+  color: #7c2d12;
+  font-weight: 600;
+}
+
+/* ================= FEE STATUS ================= */
+
+.student-dashboard-fee {
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ================= PAID ================= */
+
+.student-dashboard-paid {
+  background: #16a34a;
+  color: white;
+}
+
+/* ================= PENDING ================= */
+
+.student-dashboard-pending {
+  background: #facc15;
+  color: black;
+}
+
+/* ================= NO PROFILE ================= */
+
+.student-dashboard-no-profile {
+  padding: 20px;
+}
+
+.student-dashboard-no-profile h4 {
+  color: #dc2626;
+  margin-bottom: 10px;
+}
+
+.student-dashboard-no-profile p {
+  color: #7c2d12;
+  margin: 0;
+}
+
+/* ================= HR ================= */
+
+hr {
+  border: none;
+  height: 1px;
+  background: #fed7aa;
+  margin: 20px 0;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes studentDashboardFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .student-dashboard-header {
+    padding-top: 70px;
+  }
+
+  .student-dashboard-logout-btn {
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .student-dashboard-card {
+    padding: 25px;
+  }
+
+  .student-dashboard-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .student-dashboard-header h2 {
+    font-size: 30px;
+  }
+}

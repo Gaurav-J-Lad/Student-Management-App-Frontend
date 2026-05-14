@@ -1,0 +1,89 @@
+<div class="student-dashboard-page d-flex flex-column align-items-center min-vh-100 p-4">
+  <!-- HEADER -->
+  <div class="student-dashboard-header">
+    <div class="text-center">
+      <h2>🎓 Student Dashboard</h2>
+
+      <p class="fs-5">📚 Welcome to Student Management System</p>
+    </div>
+
+    <!-- LOGOUT BUTTON -->
+    <button class="student-dashboard-logout-btn" (click)="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- PROFILE CARD -->
+  <div class="student-dashboard-card">
+    <!-- USERNAME -->
+    <div class="student-dashboard-top text-center">
+      <div class="student-dashboard-avatar">👨‍🎓</div>
+
+      <h3>
+        Welcome,
+        {{ user.username | titlecase }}
+      </h3>
+
+      <span class="student-dashboard-role"> 🎯 Student Portal </span>
+    </div>
+
+    <hr />
+
+    <!-- PROFILE EXISTS -->
+    @if (user.student) {
+      <div class="student-dashboard-details">
+        <!--  NAME -->
+        <div class="student-dashboard-item">
+          <span class="student-dashboard-label"> 🧑 Name </span>
+
+          <span class="student-dashboard-value">
+            {{ user.student.name }}
+          </span>
+        </div>
+
+        <!-- COURSE -->
+        <div class="student-dashboard-item">
+          <span class="student-dashboard-label"> 📘 Course </span>
+
+          <span class="student-dashboard-value">
+            {{ user.student.course?.courseName }}
+          </span>
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div class="student-dashboard-item">
+          <span class="student-dashboard-label"> 📊 Attendance </span>
+
+          <span class="student-dashboard-value"> {{ user.student.attendance }}% </span>
+        </div>
+
+        <!-- FEES -->
+        <div class="student-dashboard-item">
+          <span class="student-dashboard-label"> 💰 Fee Status </span>
+
+          <span
+            class="student-dashboard-fee"
+            [class.student-dashboard-paid]="user.student.feeStatus === 'PAID'"
+            [class.student-dashboard-pending]="user.student.feeStatus === 'PENDING'"
+          >
+            {{ user.student.feeStatus }}
+          </span>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="student-dashboard-item">
+          <span class="student-dashboard-label"> 📍 Address </span>
+
+          <span class="student-dashboard-value">
+            {{ user.student.address }}
+          </span>
+        </div>
+      </div>
+    } @else {
+      <!-- PROFILE NOT CREATED -->
+      <div class="student-dashboard-no-profile text-center">
+        <h4>⚠️ Profile Not Created</h4>
+
+        <p>Admin has not created your student profile yet.</p>
+      </div>
+    }
+  </div>
+</div>

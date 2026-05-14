@@ -1,0 +1,215 @@
+<div class="admin-dashboard-page">
+  <!-- HEADER -->
+  <div class="admin-dashboard-header">
+    <h2>🎓 Admin Dashboard</h2>
+
+    <button class="admin-dashboard-logout-btn" (click)="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- TABLE CARD -->
+  <div class="admin-dashboard-table-card">
+    <h3>📋 Users List</h3>
+
+    <table class="admin-dashboard-table">
+      <thead>
+        <tr>
+          <th>🔢 No</th>
+          <th>👤 Username</th>
+          <th>📌 Status</th>
+          <th>🧑 Student</th>
+          <th>📚 Course</th>
+          <th>📈 Attendance</th>
+          <th>💰 Fee</th>
+          <th>📍 Address</th>
+          <th>⚙️ Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (u of users; track u.id; let i = $index) {
+          <!-- HIDE ADMIN -->
+          @if (u.username !== 'admin') {
+            <tr>
+              <!-- ROW NUMBER -->
+              <td>{{ i + 1 }}</td>
+
+              <!-- USERNAME -->
+              <td>{{ u.username }}</td>
+
+              <!-- STATUS -->
+              <td>
+                @if (u.student) {
+                  <span class="admin-dashboard-badge admin-dashboard-success"> ✅ Created </span>
+                } @else {
+                  <span class="admin-dashboard-badge admin-dashboard-warning">
+                    ⚠️ Not Created
+                  </span>
+                }
+              </td>
+
+              <!-- STUDENT -->
+              <td>
+                {{ u.student?.name || '-' }}
+              </td>
+
+              <!-- COURSE -->
+              <td>
+                {{ u.student?.course?.courseName || '-' }}
+              </td>
+
+              <!-- ATTENDANCE -->
+              <td>{{ u.student?.attendance || '-' }}%</td>
+
+              <!-- FEE -->
+              <td>
+                {{ u.student?.feeStatus || '-' }}
+              </td>
+
+              <!-- ADDRESS -->
+              <td>
+                {{ u.student?.address || '-' }}
+              </td>
+
+              <!-- ACTIONS -->
+              <td>
+                <!-- CREATE -->
+                <button
+                  class="admin-dashboard-btn admin-dashboard-create-btn"
+                  (click)="openForm(u.id)"
+                  [disabled]="u.student"
+                >
+                  ➕ Create
+                </button>
+
+                <!-- EDIT -->
+                <button
+                  class="admin-dashboard-btn admin-dashboard-edit-btn"
+                  (click)="editProfile(u)"
+                  [disabled]="!u.student"
+                >
+                  ✏️ Edit
+                </button>
+
+                <!-- DELETE -->
+                <button
+                  class="admin-dashboard-btn admin-dashboard-delete-btn"
+                  (click)="deleteProfile(u.student?.id)"
+                  [disabled]="!u.student"
+                >
+                  🗑️ Delete
+                </button>
+
+                <!-- VIEW -->
+                <button
+                  class="admin-dashboard-btn admin-dashboard-view-btn"
+                  (click)="viewProfile(u)"
+                  [disabled]="!u.student"
+                >
+                  👁️ View
+                </button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ================= MODAL ================= -->
+
+@if (showForm) {
+  <div class="admin-dashboard-overlay">
+    <div class="admin-dashboard-modal-box">
+      <h3>
+        {{ editMode ? '✏️ Update Student Profile' : '📝 Create Student Profile' }}
+      </h3>
+
+      <form [formGroup]="profileForm" (ngSubmit)="submit()">
+        <!-- NAME -->
+        <div class="admin-dashboard-form-group">
+          <label>👤 Student Name</label>
+
+          <input type="text" formControlName="name" placeholder="Enter student name" />
+
+          @if (profileForm.get('name')?.touched && profileForm.get('name')?.invalid) {
+            <small class="admin-dashboard-error"> ⚠️ Name minimum 3 characters required </small>
+          }
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="admin-dashboard-form-group">
+          <label>📍 Address</label>
+
+          <input type="text" formControlName="address" placeholder="Enter address" />
+
+          @if (profileForm.get('address')?.touched && profileForm.get('address')?.invalid) {
+            <small class="admin-dashboard-error"> ⚠️ Address is required </small>
+          }
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div class="admin-dashboard-form-group">
+          <label>📈 Attendance</label>
+
+          <input type="number" formControlName="attendance" placeholder="Attendance %" />
+
+          @if (profileForm.get('attendance')?.touched && profileForm.get('attendance')?.invalid) {
+            <small class="admin-dashboard-error"> ⚠️ Attendance must be between 0 and 100 </small>
+          }
+        </div>
+
+        <!-- COURSE -->
+        <div class="admin-dashboard-form-group">
+          <label>📚 Course</label>
+
+          <select formControlName="course">
+            <option value="">Select Course</option>
+
+            @for (c of courses; track c.id) {
+              <option [value]="c.id">
+                {{ c.courseName }}
+              </option>
+            }
+          </select>
+
+          @if (profileForm.get('course')?.touched && profileForm.get('course')?.invalid) {
+            <small class="admin-dashboard-error"> ⚠️ Course is required </small>
+          }
+        </div>
+
+        <!-- FEE STATUS -->
+        <div class="admin-dashboard-form-group">
+          <label>💰 Fee Status</label>
+
+          <select formControlName="feeStatus">
+            <option value="">Select Fee Status</option>
+
+            <option value="PAID">✅ PAID</option>
+
+            <option value="PENDING">⏳ PENDING</option>
+          </select>
+
+          @if (profileForm.get('feeStatus')?.touched && profileForm.get('feeStatus')?.invalid) {
+            <small class="admin-dashboard-error"> ⚠️ Fee status required </small>
+          }
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="admin-dashboard-modal-actions">
+          <button type="submit" class="admin-dashboard-btn admin-dashboard-save-btn">
+            {{ editMode ? '💾 Update Profile' : '🚀 Save Profile' }}
+          </button>
+
+          <button
+            type="button"
+            class="admin-dashboard-btn admin-dashboard-cancel-btn"
+            (click)="closeModal()"
+          >
+            ❌ Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

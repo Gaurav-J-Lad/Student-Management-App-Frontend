@@ -1,0 +1,115 @@
+/* ================= REGISTER PAGE ================= */
+
+.register-page {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+/* ================= REGISTER CARD ================= */
+
+.register-card {
+  width: 380px;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= HEADER ================= */
+
+.register-title {
+  color: #ffffff;
+}
+
+.register-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ================= CARD TITLE ================= */
+
+.register-card-title {
+  color: #c2410c;
+  font-weight: 600;
+}
+
+/* ================= LABELS ================= */
+
+.register-label {
+  font-weight: 500;
+  color: #f97316;
+}
+
+/* ================= INPUTS ================= */
+
+.register-input {
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid #fed7aa;
+  transition: 0.2s;
+
+  color: #7c2d12;
+  font-weight: 500;
+}
+
+/* PLACEHOLDER */
+
+.register-input::placeholder {
+  color: #fb923c;
+  opacity: 0.8;
+}
+
+/* INPUT FOCUS */
+
+.register-input:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.25);
+  color: #7c2d12;
+}
+
+/* ================= BUTTON ================= */
+
+.register-btn {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.2s;
+  color: white;
+}
+
+/* BUTTON HOVER */
+
+.register-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+}
+
+/* ================= LOGIN LINK ================= */
+
+.register-link {
+  color: #f97316;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link:hover {
+  color: #ea580c;
+  text-decoration: underline;
+}
+
+/* ================= ERROR ================= */
+
+.register-error-text {
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ================= INVALID INPUT ================= */
+
+.register-input.ng-touched.ng-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 0.15rem rgba(220, 38, 38, 0.2);
+}

@@ -1,0 +1,79 @@
+<div class="login-page d-flex flex-column justify-content-center align-items-center vh-100">
+  <!-- HEADER -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold login-title">🎓 Student Management System</h2>
+
+    <p class="login-subtitle fs-5">
+      📚 Manage students, courses, attendance and records efficiently
+    </p>
+  </div>
+
+  <!-- LOGIN CARD -->
+  <div class="card shadow-lg p-4 login-card">
+    <h4 class="text-center mb-3 login-card-title">🔐 Login Portal</h4>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <!-- USERNAME -->
+      <div class="mb-3">
+        <label class="form-label login-label"> 👤 Username </label>
+
+        <input
+          type="text"
+          class="form-control login-input"
+          formControlName="username"
+          placeholder="Enter username"
+        />
+
+        <!-- VALIDATION -->
+        @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+          <small class="login-error-text">
+            @if (loginForm.controls.username.errors?.['required']) {
+              ⚠️ Username is required
+            }
+
+            @if (loginForm.controls.username.errors?.['minlength']) {
+              ⚠️ Minimum 3 characters required
+            }
+          </small>
+        }
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="mb-3">
+        <label class="form-label login-label"> 🔑 Password </label>
+
+        <input
+          type="password"
+          class="form-control login-input"
+          formControlName="password"
+          placeholder="Enter password"
+        />
+
+        <!-- VALIDATION -->
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small class="login-error-text">
+            @if (loginForm.controls.password.errors?.['required']) {
+              ⚠️ Password is required
+            }
+
+            @if (loginForm.controls.password.errors?.['minlength']) {
+              ⚠️ Minimum 4 characters required
+            }
+          </small>
+        }
+      </div>
+
+      <!-- LOGIN BUTTON -->
+      <button class="btn login-btn w-100 py-2" type="submit" [disabled]="loginForm.invalid">
+        🚀 Login
+      </button>
+    </form>
+
+    <!-- REGISTER -->
+    <div class="text-center mt-3">
+      <span class="text-muted"> 📝 New here? </span>
+
+      <a routerLink="/register" class="ms-1 login-link fw-semibold"> Register </a>
+    </div>
+  </div>
+</div>
